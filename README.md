@@ -86,7 +86,7 @@ optimizer = Optimizer(model, torch.optim.AdamW, lr=3e-4, weight_decay=0.05)
 
 ## Changelog
 
-### 0.1.0
+### 0.1.1
 
 - **Initial release:** PatchEmbed, LearnedAbsolutePosEmbed, SinCosPosEmbed, RoPE2D, Attention, MLP, SwiGLU, MeanPoolHead, PrefixTokens, DropPath, Stack, Optimizer
 
