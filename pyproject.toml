@@ -14,4 +14,4 @@ authors = [{name = "Luke"}]
 dependencies = ["torch>=2.5"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/vimod"]
+packages = ["vimod"]
