@@ -80,13 +80,19 @@ optimizer = Optimizer(model, torch.optim.AdamW, lr=3e-4, weight_decay=0.05)
 | `Attention` | Supports MHA, GQA, pre-norm, QK-norm, and RoPE integration. |
 | `MLP` / `SwiGLU` | Feed-forward blocks with optional pre-norm and activation layers. |
 | `MeanPoolHead` | Mean-pools spatial tokens and projects to output classes. |
+| `ClsTokenHead` | Projects a single prefix token (class token by default) to output classes, agnostic to register count. |
 | `DropPath` | Applies per-sample stochastic depth (drop path). |
+| `LayerScale` | Scales a residual branch by a learned per-channel vector with adjustable init. |
+| `ReZero` | Scales a residual branch by a learned scalar with adjustable init (zero by default). |
 | `Stack` | Repeats any block class for a specified depth. |
 | `Optimizer` | Wraps any `torch.optim` class with automatic weight-decay grouping. |
 
 ## Changelog
 
-### 0.1.1
+### 0.1.2 (Dec 26)
+- Added ClsTokenHead, LayerScale and ReZero
+
+### 0.1.1 (Nov 26)
 
 - **Initial release:** PatchEmbed, LearnedAbsolutePosEmbed, SinCosPosEmbed, RoPE2D, Attention, MLP, SwiGLU, MeanPoolHead, PrefixTokens, DropPath, Stack, Optimizer
 
