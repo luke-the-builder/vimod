@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "vimod"
-version = "0.1.1"
+version = "0.1.2"
 description = "A minimal collection of Vision Modules"
 requires-python = ">=3.10"
 readme = "README.md"
@@ -12,6 +12,9 @@ license = "Apache-2.0"
 keywords = ["pytorch", "computer-vision", "vision", "image-classification", "vision-models", "vision-transformers"]
 authors = [{name = "Luke"}]
 dependencies = ["torch>=2.5"]
+
+[project.urls]
+Repository = "https://github.com/luke-the-builder/vimod"
 
 [tool.hatch.build.targets.wheel]
 packages = ["vimod"]
