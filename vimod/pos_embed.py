@@ -8,6 +8,7 @@ class LearnedAbsolutePosEmbed(nn.Module):
         dim: Token dimension.
         grid_size: Token grid side, or a (height, width) pair.
         num_prefix: Number of leading non-spatial tokens.
+        init_std: Std of the truncated-normal init.
         device: Parameter device.
         dtype: Parameter dtype.
     """
@@ -17,6 +18,7 @@ class LearnedAbsolutePosEmbed(nn.Module):
         dim: int,
         grid_size: int | tuple[int, int],
         num_prefix: int = 0,
+        init_std: float = 0.02,
         device: torch.device | str | None = None,
         dtype: torch.dtype | None = None,
     ) -> None:
@@ -24,14 +26,16 @@ class LearnedAbsolutePosEmbed(nn.Module):
         if isinstance(grid_size, int):
             grid_size = (grid_size, grid_size)
         gh, gw = grid_size
+        assert init_std >= 0.0
         self.dim = dim
         self.num_tokens = gh * gw
         self.num_prefix = num_prefix
-        self.weight = nn.Parameter(torch.empty(1, num_prefix + self.num_tokens, dim, device=device, dtype=dtype))
-        self.reset_parameters()
-
-    def reset_parameters(self) -> None:
-        nn.init.trunc_normal_(self.weight, std=0.02)
+        weight = torch.empty(1, num_prefix + self.num_tokens, dim, device=device, dtype=dtype)
+        if init_std == 0.0:
+            nn.init.zeros_(weight)
+        else:
+            nn.init.trunc_normal_(weight, std=init_std)
+        self.weight = nn.Parameter(weight)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         assert x.shape[1:] == (self.num_prefix + self.num_tokens, self.dim)
