@@ -9,7 +9,10 @@ def weight_decay_groups(model: nn.Module, weight_decay: float = 0.05) -> list[di
         weight_decay: Decay rate for the decay group.
     """
     assert weight_decay >= 0
-    known = {name for name, _ in model.named_parameters(remove_duplicate=False)}
+    by_id: dict[int, tuple[nn.Parameter, list[str]]] = {}
+    for name, param in model.named_parameters(remove_duplicate=False):
+        by_id.setdefault(id(param), (param, []))[1].append(name)
+    known = {name for _, names in by_id.values() for name in names}
     skip: set[str] = set()
     for module_name, module in model.named_modules():
         hook = getattr(module, "no_weight_decay", None)
@@ -20,10 +23,11 @@ def weight_decay_groups(model: nn.Module, weight_decay: float = 0.05) -> list[di
                 skip.add(full)
 
     decay, no_decay = [], []
-    for name, param in model.named_parameters():
+    for param, names in by_id.values():
         if not param.requires_grad:
             continue
-        (no_decay if param.ndim <= 1 or name in skip else decay).append(param)
+        exempt = param.ndim <= 1 or any(name in skip for name in names)
+        (no_decay if exempt else decay).append(param)
     assert decay or no_decay
 
     if weight_decay == 0:
