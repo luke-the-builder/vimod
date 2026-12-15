@@ -45,6 +45,7 @@ class PrefixTokens(nn.Module):
     Args:
         dim: Token dimension.
         num_prefix: Number of prefix tokens.
+        init_std: Std of the truncated-normal init. 0 initializes to zeros.
         device: Parameter device.
         dtype: Parameter dtype.
     """
@@ -53,17 +54,20 @@ class PrefixTokens(nn.Module):
         self,
         dim: int,
         num_prefix: int = 1,
+        init_std: float = 0.02,
         device: torch.device | str | None = None,
         dtype: torch.dtype | None = None,
     ) -> None:
         super().__init__()
+        assert init_std >= 0.0
         self.dim = dim
         self.num_prefix = num_prefix
-        self.weight = nn.Parameter(torch.empty(1, num_prefix, dim, device=device, dtype=dtype))
-        self.reset_parameters()
-
-    def reset_parameters(self) -> None:
-        nn.init.trunc_normal_(self.weight, std=0.02)
+        weight = torch.empty(1, num_prefix, dim, device=device, dtype=dtype)
+        if init_std == 0.0:
+            nn.init.zeros_(weight)
+        else:
+            nn.init.trunc_normal_(weight, std=init_std)
+        self.weight = nn.Parameter(weight)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         assert x.ndim == 3 and x.shape[-1] == self.dim
