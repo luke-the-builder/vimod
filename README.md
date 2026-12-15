@@ -10,6 +10,9 @@
   <a href="https://www.apache.org/licenses/LICENSE-2.0">
     <img src="https://img.shields.io/badge/License-Apache_2.0-D22128?style=for-the-badge&logo=apache&logoColor=white">
   </a>
+  <a href="https://pepy.tech/projects/vimod">
+    <img src="https://img.shields.io/pepy/dt/vimod?style=for-the-badge&label=Downloads&color=2ea44f&logo=pypi&logoColor=white" alt="PyPI Downloads">
+  </a>
 </p>
 
 ## What is this?
@@ -77,24 +80,38 @@ optimizer = Optimizer(model, torch.optim.AdamW, lr=3e-4, weight_decay=0.05)
 | `LearnedAbsolutePosEmbed` | Adds learned absolute position embeddings to tokens. |
 | `SinCosPosEmbed` | Adds fixed 2D sinusoidal position codes to tokens. |
 | `RoPE2D` | Applies axial 2D rotary position embeddings to queries and keys. |
-| `Attention` | Supports MHA, GQA, pre-norm, QK-norm, and RoPE integration. |
+| `Attention` | Supports MHA, GQA, pre-norm, QK-norm, RoPE integration, causal and boolean/additive masks, per-head learnable attention scale, and XSA. |
 | `MLP` / `SwiGLU` | Feed-forward blocks with optional pre-norm and activation layers. |
+| `PoolHead` | Pools spatial tokens and projects to output classes, with `mean`, `max` or `gem` pooling. |
 | `MeanPoolHead` | Mean-pools spatial tokens and projects to output classes. |
 | `ClsTokenHead` | Projects a single prefix token (class token by default) to output classes, agnostic to register count. |
 | `DropPath` | Applies per-sample stochastic depth (drop path). |
+| `PatchDropout` | Randomly drops a fraction of spatial tokens per sample during training, keeping prefix tokens. |
 | `LayerScale` | Scales a residual branch by a learned per-channel vector with adjustable init. |
 | `ReZero` | Scales a residual branch by a learned scalar with adjustable init (zero by default). |
-| `Stack` | Repeats any block class for a specified depth. |
+| `PatchMerging` | Merges neighboring spatial tokens (like Swin) with a projection; supports padding and prefix tokens. |
+| `PatchExpanding` | Expands tokens into a finer spatial grid, the inverse shape operation of `PatchMerging`. |
+| `Stack` | Repeats any block class for a specified depth; list-valued kwargs are unrolled per block. |
+| `LinearScheduler` / `CosineScheduler` | LR schedules with linear warmup and linear or cosine decay to a floor LR. |
 | `Optimizer` | Wraps any `torch.optim` class with automatic weight-decay grouping. |
 
 ## Changelog
 
-### 0.1.2 (Dec 26)
-- Added ClsTokenHead, LayerScale and ReZero
+### v0.2.0 (2026-12-15)
 
-### 0.1.1 (Nov 26)
+- Added `PoolHead`, `PatchDropout`, `PatchMerging`, and `PatchExpanding`
+- Added `LinearScheduler` and `CosineScheduler`
+- `Attention` now supports causal attention, custom attention masks, learnable per-head attention scaling, and XSA
+- Added configurable initialization for `PrefixTokens` and `LearnedAbsolutePosEmbed`
+- `Stack` now supports custom kwargs per layer
 
-- **Initial release:** PatchEmbed, LearnedAbsolutePosEmbed, SinCosPosEmbed, RoPE2D, Attention, MLP, SwiGLU, MeanPoolHead, PrefixTokens, DropPath, Stack, Optimizer
+### v0.1.2 (2026-12-02)
+
+- Added `ClsTokenHead`, `LayerScale` and `ReZero`
+
+### v0.1.1 (2026-11-29)
+
+- **Initial release:** `PatchEmbed`, `LearnedAbsolutePosEmbed`, `SinCosPosEmbed`, `RoPE2D`, `Attention`, `MLP`, `SwiGLU`, `MeanPoolHead`, `PrefixTokens`, `DropPath`, `Stack`, `Optimizer`
 
 ## ⭐ Support the Project
 
