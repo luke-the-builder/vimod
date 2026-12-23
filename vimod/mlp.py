@@ -8,7 +8,7 @@ class SwiGLU(nn.Module):
         in_features: Input dimension.
         hidden_features: Inner dimension. Defaults to 2/3 * mlp_ratio * in_features, rounded.
         out_features: Output dimension. Defaults to in_features.
-        act_layer: Activation class.
+        act_layer: Activation class or instance.
         bias: Bias for both projections, or a (gate_up, down) pair.
         drop: Dropout probability on the output.
         mlp_ratio: Expansion used when hidden_features is None.
@@ -16,13 +16,12 @@ class SwiGLU(nn.Module):
         device: Parameter device.
         dtype: Parameter dtype.
     """
-
     def __init__(
         self,
         in_features: int,
         hidden_features: int | None = None,
         out_features: int | None = None,
-        act_layer: type[nn.Module] = nn.SiLU,
+        act_layer: type[nn.Module] | nn.Module = nn.SiLU,
         bias: bool | tuple[bool, bool] = True,
         drop: float = 0.0,
         mlp_ratio: float = 4.0,
@@ -44,7 +43,7 @@ class SwiGLU(nn.Module):
         factory = {"device": device, "dtype": dtype}
         self.pre_norm = pre_norm_layer(in_features, **factory) if pre_norm_layer else nn.Identity()
         self.gate_up_proj = nn.Linear(in_features, 2 * hidden_features, bias=bias[0], **factory)
-        self.act = act_layer()
+        self.act = act_layer() if isinstance(act_layer, type) else act_layer
         self.down_proj = nn.Linear(hidden_features, out_features, bias=bias[1], **factory)
         self.drop = nn.Dropout(drop) if drop > 0.0 else nn.Identity()
 
@@ -61,7 +60,7 @@ class MLP(nn.Module):
         in_features: Input dimension.
         hidden_features: Inner dimension. Defaults to mlp_ratio * in_features, rounded.
         out_features: Output dimension. Defaults to in_features.
-        act_layer: Activation class.
+        act_layer: Activation class or instance.
         bias: Bias for both projections, or an (up, down) pair.
         drop: Dropout probability on the output.
         mlp_ratio: Expansion used when hidden_features is None.
@@ -75,7 +74,7 @@ class MLP(nn.Module):
         in_features: int,
         hidden_features: int | None = None,
         out_features: int | None = None,
-        act_layer: type[nn.Module] = nn.GELU,
+        act_layer: type[nn.Module] | nn.Module = nn.GELU,
         bias: bool | tuple[bool, bool] = True,
         drop: float = 0.0,
         mlp_ratio: float = 4.0,
@@ -97,7 +96,7 @@ class MLP(nn.Module):
         factory = {"device": device, "dtype": dtype}
         self.pre_norm = pre_norm_layer(in_features, **factory) if pre_norm_layer else nn.Identity()
         self.up_proj = nn.Linear(in_features, hidden_features, bias=bias[0], **factory)
-        self.act = act_layer()
+        self.act = act_layer() if isinstance(act_layer, type) else act_layer
         self.down_proj = nn.Linear(hidden_features, out_features, bias=bias[1], **factory)
         self.drop = nn.Dropout(drop) if drop > 0.0 else nn.Identity()
 
