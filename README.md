@@ -28,6 +28,7 @@ pip install vimod
 ## Examples
 
 See full example codes in [examples](./examples).
+Docs will be added soon.
 
 ### Transformer Block with Pre-Norm and DropPath
 
@@ -82,6 +83,7 @@ optimizer = Optimizer(model, torch.optim.AdamW, lr=3e-4, weight_decay=0.05)
 | `RoPE2D` | Applies axial 2D rotary position embeddings to queries and keys. |
 | `Attention` | Supports MHA, GQA, pre-norm, QK-norm, RoPE integration, causal and boolean/additive masks, per-head learnable attention scale, and XSA. |
 | `MLP` / `SwiGLU` | Feed-forward blocks with optional pre-norm and activation layers. |
+| `ReLU` / `ReLU6` / `SquaredReLU` / `LeakyReLU` / `ELU` / `CELU` / `SELU` / `GELU` / `GELUTanh` / `QuickGELU` / `SiLU` / `HardSwish` / `Mish` / `Sigmoid` / `HardSigmoid` / `LogSigmoid` / `Tanh` / `HardTanh` / `Softplus` / `Softsign` | Activations. |
 | `PoolHead` | Pools spatial tokens and projects to output classes, with `mean`, `max` or `gem` pooling. |
 | `MeanPoolHead` | Mean-pools spatial tokens and projects to output classes. |
 | `ClsTokenHead` | Projects a single prefix token (class token by default) to output classes, agnostic to register count. |
@@ -96,6 +98,10 @@ optimizer = Optimizer(model, torch.optim.AdamW, lr=3e-4, weight_decay=0.05)
 | `Optimizer` | Wraps any `torch.optim` class with automatic weight-decay grouping. |
 
 ## Changelog
+
+### v0.2.1 (2026-12-23)
+
+- Added activations: `ReLU`, `ReLU6`, `SquaredReLU`, `LeakyReLU`, `ELU`, `CELU`, `SELU`, `GELU`, `GELUTanh`, `QuickGELU`, `SiLU`, `HardSwish`, `Mish`, `Sigmoid`, `HardSigmoid`, `LogSigmoid`, `Tanh`, `HardTanh`, `Softplus`, and `Softsign`
 
 ### v0.2.0 (2026-12-15)
 
