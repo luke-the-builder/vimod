@@ -7,6 +7,10 @@ from .embed import PatchEmbed, PrefixTokens
 from .merging import PatchMerging, PatchExpanding
 from .pos_embed import LearnedAbsolutePosEmbed, SinCosPosEmbed, RoPE2D
 from .layers import DropPath, Stack, LayerScale, ReZero, PatchDropout
+from .activation import (
+    ReLU, ReLU6, SquaredReLU, LeakyReLU, ELU, CELU, SELU, GELU, GELUTanh, QuickGELU,
+    SiLU, HardSwish, Mish, Sigmoid, HardSigmoid, LogSigmoid, Tanh, HardTanh, Softplus, Softsign,
+)
 
 __all__ = [
     "Attention",
@@ -30,4 +34,24 @@ __all__ = [
     "LayerScale",
     "ReZero",
     "PatchDropout",
+    "ReLU",
+    "ReLU6",
+    "SquaredReLU",
+    "LeakyReLU",
+    "ELU",
+    "CELU",
+    "SELU",
+    "GELU",
+    "GELUTanh",
+    "QuickGELU",
+    "SiLU",
+    "HardSwish",
+    "Mish",
+    "Sigmoid",
+    "HardSigmoid",
+    "LogSigmoid",
+    "Tanh",
+    "HardTanh",
+    "Softplus",
+    "Softsign",
 ]
